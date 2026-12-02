@@ -19,6 +19,9 @@ local -a exts=(
   lz4
   lzma
   obscpio
+  pk3
+  pk4
+  pk7
   rar
   rpm
   sublime-package
@@ -28,6 +31,7 @@ local -a exts=(
   tar.lrz
   tar.lz
   tar.lz4
+  tar.lzma
   tar.xz
   tar.zma
   tar.zst
@@ -50,5 +54,6 @@ local -a exts=(
 
 _arguments \
   '(-r --remove)'{-r,--remove}'[Remove archive.]' \
+  '(-t --to-directory)'{-t,--to-directory}'[Extract to a specific directory.]' \
   "*::archive file:_files -g '(#i)*.(${(j:|:)exts})(-.)'" \
     && return 0
